@@ -1,0 +1,88 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* --- fallback navbar CSS (works without Tailwind) --- */
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #15803d; /* green */
+  color: #fff;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+.app-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  gap: 16px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 20px;
+}
+.search-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 0 16px;
+}
+.search-wrap input {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+  outline: none;
+  font-size: 14px;
+}
+.search-wrap button {
+  padding: 8px 12px;
+  border: none;
+  background: #f59e0b; /* amber */
+  color: #000;
+  font-weight: 600;
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+  cursor: pointer;
+}
+.header-links {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  white-space: nowrap;
+}
+.header-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+.header-links a:hover { color: #fde68a; }
+
+/* Responsive: hide search on small screens, show hamburger */
+@media (max-width: 768px) {
+  .search-wrap { display: none; }
+  .header-links { display: none; }
+  .header-hamburger { display: block; }
+}
+.header-hamburger { display: none; cursor: pointer; font-size: 22px; }
+
+/* Mobile dropdown */
+.mobile-menu {
+  display: none;
+  background: #15803d;
+  padding: 10px 20px;
+}
+.mobile-menu a { display:block; color:#fff; padding:8px 0; font-weight:600; text-decoration:none; }
+.mobile-menu a:hover { color:#fde68a;}
+.mobile-menu.open { display:block; }
